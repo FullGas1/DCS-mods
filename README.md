@@ -8,3 +8,8 @@
 |-----|-------------|---------|----------|
 | [FG_small_Helipad](./FG_small_Helipad) | Small metal helipad for ground placement. | DCS compatible | [ZIP](./FG_small_Helipad/FG_small_Helipad.zip?raw=true) |
 
+## Infantry
+| Mod | Description | Version | Download |
+|-----|-------------|---------|----------|
+| [BrancardV2](./BrancardV2) | Two stretcher bearers carrying a wounded soldier, as an animated ground unit. | 1.0.0 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/BrancardV2-v1.0.0/BrancardV2-1.0.0.zip) |
+
