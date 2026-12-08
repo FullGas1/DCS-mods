@@ -1,5 +1,9 @@
 # How to add a new mod
 
+> Mods published from the workshop (their folder holds a `release.json`) are not added by hand: the publication
+> writes their page and catalogue entry, and puts their ZIP in a release. Do not edit those folders here, the
+> next publication replaces them. The steps below are for a ZIP kept in this repository.
+
 ## 1 — Prepare the mod folder
 
 In VSCode, inside the repo root, create a folder named **exactly** like the mod (same name as the DCS install folder):
