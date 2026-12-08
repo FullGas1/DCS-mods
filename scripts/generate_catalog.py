@@ -19,6 +19,7 @@ Exit codes:
 
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -62,7 +63,10 @@ def collect_mods(repo_root: Path) -> list[dict]:
             metadata = parse_mod_zip(str(zip_path))
             metadata["folder"] = folder.name
             metadata["download"] = f"./{folder.name}/{folder.name}.zip?raw=true"
-            metadata["extract_into"] = f"Saved Games\\DCS...\\Mods\\tech\\{folder.name}"
+            # most ZIPs already hold the mod's folder: extracting it into its own name would nest it twice
+            with zipfile.ZipFile(zip_path) as archive:
+                wrapped = all(n.startswith(f"{folder.name}/") for n in archive.namelist())
+            metadata["extract_into"] = "Saved Games\\DCS...\\Mods\\tech\\" + ("" if wrapped else folder.name)
             mods.append(metadata)
         except (FileNotFoundError, ValueError) as e:
             print(f"Warning: skipping {folder.name}: {e}", file=sys.stderr)
