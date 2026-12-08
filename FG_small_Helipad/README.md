@@ -8,9 +8,9 @@ Small metal helipad for ground placement.
 
 ## Installation
 
-Extract the ZIP and copy the folder to:
+Quit DCS and extract the ZIP into your DCS folder in Saved Games, then start DCS:
 
-`..\Saved Games\DCS.openbeta\Mods\tech\FG_small_Helipad`
+`Saved Games\DCS...\`
 
 ## Usage
 

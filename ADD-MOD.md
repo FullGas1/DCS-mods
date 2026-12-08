@@ -1,5 +1,9 @@
 # How to add a new mod
 
+> Mods published from the workshop (their folder holds a `release.json`) are not added by hand: the publication
+> writes their page and catalogue entry, and puts their ZIP in a release. Do not edit those folders here, the
+> next publication replaces them. The steps below are for a ZIP kept in this repository.
+
 ## 1 — Prepare the mod folder
 
 In VSCode, inside the repo root, create a folder named **exactly** like the mod (same name as the DCS install folder):
@@ -44,6 +48,17 @@ declare_plugin("FG_my_new_mod",
 
 Drop `FG_my_new_mod.zip` into the folder you just created.
 The ZIP name **must match** the folder name exactly.
+
+Inside, the ZIP **starts at `Mods/`**, so that it is extracted into `Saved Games\DCS...` as it is, like every
+mod of this repository (a ZIP laid out otherwise is not listed in the catalogue):
+
+```
+FG_my_new_mod.zip
+└── Mods/
+    └── tech/
+        └── FG_my_new_mod/
+            └── entry.lua ...
+```
 
 ```
 DCS-mods/

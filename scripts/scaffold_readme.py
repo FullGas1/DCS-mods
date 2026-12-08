@@ -38,7 +38,6 @@ def render_readme(metadata: dict, images: list[str]) -> str:
     """Render the default README template from mod metadata."""
     name = metadata["name"]
     description = metadata["description"] or "<!-- To be completed -->"
-    mod_folder = name
 
     lines = [f"# {name}", ""]
 
@@ -52,9 +51,9 @@ def render_readme(metadata: dict, images: list[str]) -> str:
         "",
         "## Installation",
         "",
-        "Extract the ZIP and copy the folder to:",
+        "Quit DCS and extract the ZIP into your DCS folder in Saved Games, then start DCS:",
         "",
-        f"`..\\Saved Games\\DCS.openbeta\\Mods\\tech\\{mod_folder}`",
+        "`Saved Games\\DCS...\\`",
         "",
         "## Usage",
         "",
