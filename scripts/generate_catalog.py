@@ -1,8 +1,11 @@
 """
 generate_catalog.py — Rebuild the root README.md catalog from all mod folders.
 
-Scans top-level directories for [folder_name].zip, parses each mod's entry.lua,
-and produces a README.md grouped by category (alphabetical).
+Scans top-level directories for the two kinds of mods and produces a README.md grouped by category
+(alphabetical):
+- published as a release: a release.json, written at publication by the workshop;
+- with its ZIP in the repository: [folder_name].zip, whose entry.lua is parsed.
+Every ZIP extracts into the DCS folder of Saved Games: one laid out otherwise is not listed.
 
 Usage:
     python scripts/generate_catalog.py [repo_root]
@@ -17,6 +20,7 @@ Exit codes:
 
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -27,15 +31,14 @@ AUTHOR = "FullGas"
 HEADER = f"""\
 # DCS Mods — {AUTHOR}
 
-> Mods for DCS World. To install a mod, extract the ZIP and copy the folder to:
->
-> `..\\Saved Games\\DCS.openbeta\\Mods\\tech\\[mod_name]`
+> Mods for DCS World. To install any of them: quit DCS, extract its ZIP into your DCS folder in Saved Games
+> (`Saved Games\\DCS...`, the one that holds `Config` and `Logs`), then start DCS.
 
 """
 
 TABLE_HEADER = """\
-| Mod | Description | Version |
-|-----|-------------|---------|
+| Mod | Description | Version | Download |
+|-----|-------------|---------|----------|
 """
 
 
@@ -47,12 +50,22 @@ def collect_mods(repo_root: Path) -> list[dict]:
             continue
         if folder.name.startswith(".") or folder.name in ("scripts", ".github"):
             continue
+        release_path = folder / "release.json"
+        if release_path.exists():
+            metadata = json.loads(release_path.read_text(encoding="utf-8"))
+            metadata["folder"] = folder.name
+            mods.append(metadata)
+            continue
         zip_path = folder / f"{folder.name}.zip"
         if not zip_path.exists():
             continue
         try:
             metadata = parse_mod_zip(str(zip_path))
             metadata["folder"] = folder.name
+            metadata["download"] = f"./{folder.name}/{folder.name}.zip?raw=true"
+            with zipfile.ZipFile(zip_path) as archive:
+                if not all(n.startswith(("Mods/", "Scripts/")) for n in archive.namelist()):
+                    raise ValueError("its ZIP must start at Mods/, to be extracted into Saved Games")
             mods.append(metadata)
         except (FileNotFoundError, ValueError) as e:
             print(f"Warning: skipping {folder.name}: {e}", file=sys.stderr)
@@ -77,7 +90,8 @@ def build_catalog(mods: list[dict]) -> str:
             folder = mod["folder"]
             description = mod.get("description", "")
             version = mod.get("version", "—")
-            lines.append(f"| [{name}](./{folder}) | {description} | {version} |\n")
+            lines.append(f"| [{name}](./{folder}) | {description} | {version} "
+                         f"| [ZIP]({mod['download']}) |\n")
         lines.append("\n")
 
     return "".join(lines)
