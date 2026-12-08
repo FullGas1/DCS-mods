@@ -10,10 +10,10 @@ from generate_catalog import main
 DOWNLOAD = "https://github.com/FullGas1/DCS-mods/releases/download/Walker-v1.2.0/Walker-1.2.0.zip"
 
 
-def add_zipped(root, name, wrapped=True):
+def add_zipped(root, name, inside="Mods/tech/"):
     (root / name).mkdir()
     with zipfile.ZipFile(root / name / f"{name}.zip", "w") as archive:
-        archive.writestr(f"{name}/entry.lua" if wrapped else "entry.lua",
+        archive.writestr(f"{inside}{name}/entry.lua",
                          'declare_plugin("%s", { version = "2.0", description = "A pad.", category = "Helipad" })' % name)
 
 
@@ -33,7 +33,7 @@ def rows(root):
 def test_gives_a_direct_download_of_the_release(tmp_path):
     add_released(tmp_path, "Walker")
     assert rows(tmp_path)["Walker"] == (
-        f"| [Walker](./Walker) | Walks. | 1.2.0 | [ZIP]({DOWNLOAD}) | `Saved Games\\DCS...\\` |")
+        f"| [Walker](./Walker) | Walks. | 1.2.0 | [ZIP]({DOWNLOAD}) |")
 
 
 def test_still_lists_the_mods_whose_zip_is_in_the_repository(tmp_path):
@@ -41,10 +41,11 @@ def test_still_lists_the_mods_whose_zip_is_in_the_repository(tmp_path):
     add_zipped(tmp_path, "Pad")
     found = rows(tmp_path)
     assert set(found) == {"Walker", "Pad"}
-    assert found["Pad"] == ("| [Pad](./Pad) | A pad. | 2.0 | [ZIP](./Pad/Pad.zip?raw=true) "
-                            "| `Saved Games\\DCS...\\Mods\\tech\\` |")
+    assert found["Pad"] == "| [Pad](./Pad) | A pad. | 2.0 | [ZIP](./Pad/Pad.zip?raw=true) |"
 
 
-def test_names_the_mods_own_folder_for_a_zip_without_it(tmp_path):
-    add_zipped(tmp_path, "Flat", wrapped=False)
-    assert rows(tmp_path)["Flat"].endswith("| `Saved Games\\DCS...\\Mods\\tech\\Flat` |")
+def test_does_not_list_a_zip_that_cannot_be_extracted_into_saved_games(tmp_path, capsys):
+    add_released(tmp_path, "Walker")
+    add_zipped(tmp_path, "Loose", inside="")
+    assert set(rows(tmp_path)) == {"Walker"}
+    assert "Loose" in capsys.readouterr().err
