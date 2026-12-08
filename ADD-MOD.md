@@ -49,6 +49,17 @@ declare_plugin("FG_my_new_mod",
 Drop `FG_my_new_mod.zip` into the folder you just created.
 The ZIP name **must match** the folder name exactly.
 
+Inside, the ZIP **starts at `Mods/`**, so that it is extracted into `Saved Games\DCS...` as it is, like every
+mod of this repository (a ZIP laid out otherwise is not listed in the catalogue):
+
+```
+FG_my_new_mod.zip
+└── Mods/
+    └── tech/
+        └── FG_my_new_mod/
+            └── entry.lua ...
+```
+
 ```
 DCS-mods/
 └── FG_my_new_mod/
