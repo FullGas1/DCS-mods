@@ -1,3 +1,5 @@
+[← All mods](https://fullgas1.github.io/DCS-mods/) <!-- catalogue-link -->
+
 # BrancardV2
 
 ![Two stretcher bearers walking with a wounded soldier](media/brancard_walk.gif)
