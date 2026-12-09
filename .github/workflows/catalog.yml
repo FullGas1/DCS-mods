@@ -1,15 +1,20 @@
 name: Update catalog
 
+# At each push to main, and by hand (from main): rebuild the catalogue and the mod pages' links, then build and
+# deploy the catalogue's web page. The page is built here and deployed to GitHub Pages, never committed.
+# It is in the same workflow as the catalogue's commit because a commit pushed by a workflow starts no other.
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   catalog:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -39,3 +44,48 @@ jobs:
             git commit -m "chore: update catalog"
             git push
           fi
+
+  # Needs "GitHub Actions" as the source of Pages in the repository's settings.
+  pages:
+    needs: catalog
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # main as it is now, with the catalogue's commit above
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      # exit code 1 only says that the catalogue was already up to date
+      - name: Build the web page
+        run: python scripts/generate_catalog.py . --site _site || test $? -eq 1
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
