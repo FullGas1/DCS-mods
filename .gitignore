@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Claude settings and skills of the maintainer are local
+.claude/
