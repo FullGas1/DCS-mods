@@ -31,14 +31,13 @@ AUTHOR = "FullGas"
 HEADER = f"""\
 # DCS Mods — {AUTHOR}
 
-> Mods for DCS World. To install any of them: quit DCS, extract its ZIP into your DCS folder in Saved Games
-> (`Saved Games\\DCS...`, the one that holds `Config` and `Logs`), then start DCS.
+To install a mod: quit DCS, extract its ZIP into your DCS folder in Saved Games (`Saved Games\\DCS...`), then start DCS.
 
 """
 
 TABLE_HEADER = """\
-| Mod | Description | Version | Download |
-|-----|-------------|---------|----------|
+| Category | Mod | Description | Version | Download |
+|----------|-----|-------------|---------|----------|
 """
 
 
@@ -73,27 +72,16 @@ def collect_mods(repo_root: Path) -> list[dict]:
 
 
 def build_catalog(mods: list[dict]) -> str:
-    """Build the full README.md content from a list of mod metadata dicts."""
-    # Group by category
-    by_category: dict[str, list[dict]] = {}
-    for mod in mods:
-        cat = mod.get("category", "Misc")
-        by_category.setdefault(cat, []).append(mod)
+    """Build the full README.md content from a list of mod metadata dicts: one table, one row per mod, the mods
+    of a category following each other (categories and names in alphabetical order)."""
+    def category_of(mod: dict) -> str:
+        return mod.get("category", "Misc")
 
-    lines = [HEADER]
-
-    for category in sorted(by_category.keys()):
-        lines.append(f"## {category}\n")
-        lines.append(TABLE_HEADER)
-        for mod in sorted(by_category[category], key=lambda m: m["name"]):
-            name = mod["name"]
-            folder = mod["folder"]
-            description = mod.get("description", "")
-            version = mod.get("version", "—")
-            lines.append(f"| [{name}](./{folder}) | {description} | {version} "
-                         f"| [ZIP]({mod['download']}) |\n")
-        lines.append("\n")
-
+    lines = [HEADER, TABLE_HEADER]
+    for mod in sorted(mods, key=lambda m: (category_of(m).casefold(), m["name"].casefold(), m["name"])):
+        description = mod.get("description", "").replace("|", "\\|")  # a pipe would end the cell
+        lines.append(f"| {category_of(mod)} | [{mod['name']}](./{mod['folder']}) | {description} "
+                     f"| {mod.get('version', '—')} | [ZIP]({mod['download']}) |\n")
     return "".join(lines)
 
 
