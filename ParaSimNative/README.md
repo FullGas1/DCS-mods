@@ -1,0 +1,72 @@
+# ParaSimNative
+
+![A C-130 has just dropped paratroopers: their canopies open behind it over Batumi](media/ParaSimNative_paradrop.gif)
+
+## Description
+
+Paratroopers that really jump. ParaSimNative drops **groups of real DCS infantry units by parachute from an
+aircraft**, AI or player, using only DCS's own built-in paradrop mechanism.
+
+- The canopy opens at once and the descent takes about 4.3 m/s, with wind drift.
+- DCS shows its own stock "pilot under canopy" model, so every player sees the same thing and no client needs
+  to install anything.
+- On the ground the **original group is rebuilt** under its name, with its unit types and unit names, each unit
+  at its own landing point. A signal (callback and DCS event) tells the calling script, which then gives the
+  group its orders.
+- No MIST, no extra 3D model, no new unit definition; `MissionScripting.lua` can stay sanitized.
+
+It is a tool for mission scripts, not a unit to place in the editor: [CTLD](https://github.com/VEAF/CTLD) uses it
+for its animated troop parachute.
+
+## Installation
+
+Install it on the machine that **runs the mission**: the server in multiplayer, or your own PC in single player.
+
+1. Download the latest `ParaSimNative` archive from the [releases](../../../releases).
+2. Quit DCS.
+3. Extract it into `Saved Games\DCS...\`, the folder that holds `Config` and `Logs`. The folders that already
+   exist are completed, the missing ones are created.
+   - With 7-Zip or WinRAR: copy the archive into that folder, then "Extract Here".
+   - With Windows alone: "Extract All", and remove the last part of the proposed destination, the folder
+     named after the archive.
+4. If you had ParaSimNative 0.3.0 or older, **delete `Scripts\Hooks\ParaSimNative_hook.lua`**: extracting does
+   not remove it, and two hooks would load the module twice.
+5. Start DCS.
+
+That is all: no mission needs a script of its own. The archive adds:
+
+```
+Mods\tech\ParaSimNative\          the mod
+Scripts\Hooks\FG_mods_hook.lua    loads its module and API in every mission, shared by all FG mods
+```
+
+If `FG_mods_hook.lua` is already there, replace it.
+
+To uninstall, delete `Mods\tech\ParaSimNative`. Delete the hook too if you have no other FG mod.
+
+## Using it from a mission script
+
+```lua
+if ParaSimNative and ParaSimNative.ready and ParaSimNative.ready() then
+  local drop, err = ParaSimNative.dropGroup('C-130 #1', {
+      name  = 'Para_Group_1',
+      units = { { type = 'Soldier M4', name = 'Para_Group_1_1' }, { type = 'Soldier M4', name = 'Para_Group_1_2' } },
+  }, { onGroupLanded = function(result) end })
+end
+```
+
+Check availability when you drop, not when the mission starts: the API is injected after the mission has loaded.
+
+- [Integration contract](docs/INTEGRATION.md): what the API guarantees, what it leaves to the calling script,
+  the pitfalls found in testing.
+- [Example calling script](docs/examples/ParaSimNative_example_group.lua): boarding, drop, route after landing.
+- [Guide in French](docs/README_fr.md).
+
+## Limits
+
+- The descent rate is set by DCS and is the same for every paratrooper.
+- `Unit:inAir()` returns `false` during the descent: use the signal.
+- The rebuilt units are new DCS objects with the same names: look them up by name after the signal.
+- The module finds the engine's functions by their exported names. A DCS update that changes them makes the
+  module fail cleanly: `ParaSimNative.ready()` returns `false` with the reason and nothing is dropped, until a
+  new release.
