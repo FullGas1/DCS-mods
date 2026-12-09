@@ -6,7 +6,7 @@
 ## Helipad
 | Mod | Description | Version | Download |
 |-----|-------------|---------|----------|
-| [FG_small_Helipad](./FG_small_Helipad) | Small metal helipad for ground placement. | DCS compatible | [ZIP](./FG_small_Helipad/FG_small_Helipad.zip?raw=true) |
+| [FG_small_Helipad](./FG_small_Helipad) | Small metal helipad for ground placement. | 1.0.0 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/FG_small_Helipad-v1.0.0/FG_small_Helipad-1.0.0.zip) |
 
 ## Infantry
 | Mod | Description | Version | Download |
