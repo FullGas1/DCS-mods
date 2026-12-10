@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>DCS Mods — FullGas</title>
+<style>
+:root { color-scheme: light dark; --bg: #fff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --head: #f6f8fa; --link: #0969da; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --line: #3d444d; --head: #151b23; --link: #4493f8; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+h1 img { display: block; width: 100%; height: auto; }
+p { margin: 0 0 1rem; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .4rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--head); white-space: nowrap; }
+td:nth-child(1), td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
+a { color: var(--link); }
+/* a narrow screen: each mod becomes a block (name, description, then category, version, download) in place of a table to scroll sideways */
+@media (max-width: 40rem) {
+  .scroll { overflow-x: visible; }
+  thead { display: none; }
+  table, tbody { display: block; }
+  tr { display: flex; flex-wrap: wrap; gap: 0 .75rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  td { padding: 0; border: 0; }
+  td:nth-child(2) { order: 1; flex: 1 0 100%; font-weight: 600; }
+  td:nth-child(3) { order: 2; flex: 1 0 100%; }
+  td:nth-child(1) { order: 3; color: var(--muted); }
+  td:nth-child(4) { order: 4; color: var(--muted); }
+  td:nth-child(5) { order: 5; }
+  /* the banner is very wide: cropped to its middle, where its lettering is, so that it stays readable */
+  h1 img { height: 6.9rem; object-fit: cover; object-position: center; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1><img src="banner.jpg" alt="DCS Mods — FullGas"></h1>
+<p>To install a mod: quit DCS, extract its ZIP into your DCS folder in Saved Games (<code>Saved Games\DCS...</code>), then start DCS.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Category</th><th>Mod</th><th>Description</th><th>Version</th><th>Download</th></tr></thead>
+<tbody>
+<tr><td>Helipad</td><td><a href="https://github.com/FullGas1/DCS-mods/tree/main/FG_small_Helipad">FG_small_Helipad</a></td><td>Small metal helipad for ground placement.</td><td>1.0.0</td><td><a href="https://github.com/FullGas1/DCS-mods/releases/download/FG_small_Helipad-v1.0.0/FG_small_Helipad-1.0.0.zip">ZIP</a></td></tr>
+<tr><td>Infantry</td><td><a href="https://github.com/FullGas1/DCS-mods/tree/main/BrancardV2">BrancardV2</a></td><td>Two stretcher bearers carrying a wounded soldier, as an animated ground unit.</td><td>1.0.0</td><td><a href="https://github.com/FullGas1/DCS-mods/releases/download/BrancardV2-v1.0.0/BrancardV2-1.0.0.zip">ZIP</a></td></tr>
+<tr><td>Misc</td><td><a href="https://github.com/FullGas1/DCS-mods/tree/main/ParaSimNative">ParaSimNative</a></td><td>Real DCS infantry jump from an aircraft and descend under canopy, through the engine&#x27;s own paradrop.</td><td>0.3.1</td><td><a href="https://github.com/FullGas1/DCS-mods/releases/download/ParaSimNative-v0.3.1/ParaSimNative-0.3.1.zip">ZIP</a></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>
