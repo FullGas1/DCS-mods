@@ -152,3 +152,77 @@ def test_the_page_is_written_even_when_the_catalogue_is_unchanged(tmp_path):
     assert main(root) == 0
     assert main(root, site=tmp_path / "site") == 1  # nothing changed in the repository
     assert (tmp_path / "site" / "index.html").is_file()
+
+
+BANNER_BYTES = b"not a real picture: the script copies it as it is"
+
+
+def with_banner(tmp_path):
+    root = tmp_path / "showcase"
+    root.mkdir()
+    add_mod(root, "Walker")
+    (root / "assets").mkdir()
+    (root / "assets" / "banner.jpg").write_bytes(BANNER_BYTES)
+    return root
+
+
+class Images(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.found = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "img":
+            self.found.append(dict(attrs))
+
+
+def page_text(tmp_path):
+    return (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
+
+
+def test_the_banner_takes_the_place_of_the_title(tmp_path):
+    page = build(with_banner(tmp_path), tmp_path)
+    html = page_text(tmp_path)
+    assert Images(html).found == [{"src": "banner.jpg", "alt": "DCS Mods — FullGas"}]  # the title, for who sees no picture
+    assert "<h1><img" in html
+    assert page.text.count("DCS Mods — FullGas") == 1  # the browser's tab only
+    assert "<title>DCS Mods — FullGas</title>" in html
+
+
+def test_the_banner_lies_beside_the_page_as_it_is(tmp_path):
+    build(with_banner(tmp_path), tmp_path)
+    assert (tmp_path / "site" / "banner.jpg").read_bytes() == BANNER_BYTES
+    assert sorted(path.name for path in (tmp_path / "site").iterdir()) == ["banner.jpg", "index.html"]
+
+
+def test_the_banner_is_cropped_to_its_middle_on_a_narrow_screen(tmp_path):
+    build(with_banner(tmp_path), tmp_path)
+    narrow = page_text(tmp_path).split("@media (max-width: 40rem)", 1)[1]
+    assert "object-fit: cover" in narrow and "object-position: center" in narrow
+
+
+def test_with_the_banner_the_page_still_loads_nothing_from_elsewhere(tmp_path):
+    build(with_banner(tmp_path), tmp_path)
+    html = page_text(tmp_path)
+    assert [image["src"] for image in Images(html).found] == ["banner.jpg"]  # a file beside the page, no address
+    assert "<script" not in html and "<link" not in html and "url(" not in html
+
+
+def test_without_the_banner_the_title_is_written_as_text(tmp_path):
+    root = tmp_path / "showcase"
+    root.mkdir()
+    add_mod(root, "Walker")
+    page = build(root, tmp_path)
+    assert "<h1>DCS Mods — FullGas</h1>" in page_text(tmp_path)
+    assert "img" not in page.tags
+    assert [path.name for path in (tmp_path / "site").iterdir()] == ["index.html"]
+
+
+def test_the_banner_changes_nothing_in_the_repository(tmp_path):
+    root = with_banner(tmp_path)
+    assert main(root) == 0
+    readme = (root / "README.md").read_bytes()
+    assert b"banner" not in readme and readme.startswith("# DCS Mods — FullGas".encode("utf-8"))
+    assert main(root, site=tmp_path / "site") == 1  # nothing changed in the repository
+    assert (root / "README.md").read_bytes() == readme
