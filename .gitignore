@@ -1,6 +1,3 @@
 __pycache__/
 *.pyc
 
-
-# The catalogue web page is built by the workflow, never committed
-_site/
