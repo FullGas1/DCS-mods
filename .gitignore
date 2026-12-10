@@ -3,6 +3,3 @@ __pycache__/
 
 # Claude settings and skills of the maintainer are local
 .claude/
-
-# The catalogue web page is built by the workflow, never committed
-_site/
