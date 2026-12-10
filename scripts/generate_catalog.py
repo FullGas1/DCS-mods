@@ -26,6 +26,7 @@ import argparse
 import html
 import json
 import re
+import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -50,6 +51,8 @@ TABLE_HEADER = "| " + " | ".join(COLUMNS) + " |\n|" + "|".join("-" * (len(c) + 2
 
 # the page lives at another address than the README, so its links to the repository are absolute
 REPOSITORY_URL = "https://github.com/FullGas1/DCS-mods/"
+# the picture that heads the web page in place of its title; without it the page is headed by the title as text
+BANNER = Path("assets") / "banner.jpg"
 
 CATALOGUE_URL = "https://fullgas1.github.io/DCS-mods/"
 LINK_MARKER = b"<!-- catalogue-link -->"  # invisible once rendered; it is how the line is recognised
@@ -132,6 +135,7 @@ PAGE_STYLE = """\
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; }
 h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+h1 img { display: block; width: 100%; height: auto; }
 p { margin: 0 0 1rem; color: var(--muted); }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; }
@@ -151,13 +155,16 @@ a { color: var(--link); }
   td:nth-child(1) { order: 3; color: var(--muted); }
   td:nth-child(4) { order: 4; color: var(--muted); }
   td:nth-child(5) { order: 5; }
+  /* the banner is very wide: cropped to its middle, where its lettering is, so that it stays readable */
+  h1 img { height: 6.9rem; object-fit: cover; object-position: center; }
 }
 """
 
 
-def build_page(mods: list[dict]) -> str:
+def build_page(mods: list[dict], banner: str | None = None) -> str:
     """The catalogue as one self-contained web page: the README's table, in the same order, with nothing to load
-    and nothing to run. Text from the mods' cards is escaped."""
+    and nothing to run. Text from the mods' cards is escaped. `banner` is the name of a picture lying beside the
+    page, shown in place of the title, which then is its replacement text."""
     def text(value: str) -> str:
         return html.escape(value, quote=True)
 
@@ -172,6 +179,7 @@ def build_page(mods: list[dict]) -> str:
             f"<td><a href=\"{text(download)}\">ZIP</a></td></tr>")
     head = "".join(f"<th>{column}</th>" for column in COLUMNS)
     body = "\n".join(rows)
+    heading = f"<img src=\"{text(banner)}\" alt=\"{text(TITLE)}\">" if banner else text(TITLE)
     return f"""\
 <!DOCTYPE html>
 <html lang="en">
@@ -185,7 +193,7 @@ def build_page(mods: list[dict]) -> str:
 </head>
 <body>
 <main>
-<h1>{text(TITLE)}</h1>
+<h1>{heading}</h1>
 <p>{install}</p>
 <div class="scroll">
 <table>
@@ -218,7 +226,10 @@ def main(repo_root: Path, site: Path | None = None) -> int:
 
     if site is not None:  # an output folder for the web page: built every time, never part of the repository
         site.mkdir(parents=True, exist_ok=True)
-        (site / "index.html").write_text(build_page(mods), encoding="utf-8")
+        banner = repo_root / BANNER
+        if banner.is_file():
+            shutil.copyfile(banner, site / banner.name)
+        (site / "index.html").write_text(build_page(mods, banner.name if banner.is_file() else None), encoding="utf-8")
         print(f"Web page written: {site / 'index.html'}")
 
     new_content = build_catalog(mods)
