@@ -12,6 +12,19 @@ objects for the mission editor: no script, no unit to drive.
 - **The helipad**: a grated deck with a railing, a stair, and one parking spot for a helicopter.
 - **The helipad under construction**: the same structure still in pieces, beams and panels lying on the ground.
 
+## New in 1.1.0
+
+Both models are rebuilt. The names of the two objects are unchanged.
+
+- **Longer pillars and stair on the helipad**: they now reach 65 m under the zero point, as those of the
+  construction site already did.
+- **Railings** stand on the beams of the deck, on both models.
+- **Camouflage**: the walked surfaces, deck, grating panels and the top of the stair, are camouflaged; everything
+  else is khaki green.
+- **The construction site is solid**: its beams, pillars, stair, railing and parts can be bumped into.
+- **A model can be hidden** by draw argument 99 (0 or unset shows it). Nothing in the mission editor or in a script
+  sets it yet.
+
 ## Installation
 
 1. Download the latest `FG_small_Helipad` archive from the [releases](../../../releases).
