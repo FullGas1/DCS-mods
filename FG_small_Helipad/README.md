@@ -12,6 +12,14 @@ objects for the mission editor: no script, no unit to drive.
 - **The helipad**: a grated deck with a railing, a stair, and one parking spot for a helicopter.
 - **The helipad under construction**: the same structure still in pieces, beams and panels lying on the ground.
 
+## New in 1.2.0
+
+The khaki parts, beams, pillars, railings and stair, are weathered: faded and darker patches, dust, rain streaks and a
+little rust.
+
+Both models have a second level of detail beyond 250 m, where each grating is a plain sheet: far fewer triangles to draw.
+Up close, the models and the camouflage are those of 1.1.0.
+
 ## New in 1.1.0
 
 Both models are rebuilt. The names of the two objects are unchanged.
