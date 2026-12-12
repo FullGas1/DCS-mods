@@ -1,0 +1,7 @@
+{
+  "name": "FG_AeroLamp_ON_OFF",
+  "description": "Airfield floodlight mast, lit or unlit, for ground placement, and the script that switches it.",
+  "category": "Lights",
+  "version": "1.0.0",
+  "download": "https://github.com/FullGas1/DCS-mods/releases/download/FG_AeroLamp_ON_OFF-v1.0.0/FG_AeroLamp_ON_OFF-1.0.0.zip"
+}
