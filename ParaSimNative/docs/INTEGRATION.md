@@ -1,6 +1,6 @@
 # ParaSimNative — integration contract for calling scripts
 
-This document is for authors of mission scripts and frameworks (for example CTLD) that drop infantry with ParaSimNative. It describes what the API guarantees, what it leaves to the caller, and the pitfalls found in testing. It applies to **ParaSimNative 0.3** (0.3.0 and 0.3.1 have the same API).
+This document is for authors of mission scripts and frameworks (for example CTLD) that drop infantry with ParaSimNative. It describes what the API guarantees, what it leaves to the caller, and the pitfalls found in testing. It applies to **ParaSimNative 0.3**. 0.3.0 and 0.3.1 have the same API; 0.3.2 adds the handling of refused jumps (section 5) and breaks no caller.
 
 Sources of truth (the API script is in the mod's archive; the example is published next to this document):
 
@@ -31,8 +31,10 @@ ParaSimNative never removes or modifies units it did not create, and never touch
 
 - The mod is installed on the machine that runs the mission (server or single-player PC). Clients install nothing.
 - The API is injected by the common hook (`FG_mods_hook.lua`) at `onMissionLoadEnd`. A script loaded at mission start may run **before** the injection: **check availability at drop time**, never once at load time.
-- `ParaSimNative.version`: string, semantic versioning, `'0.3.1'`. Original group mode requires **0.3 or later**.
-- `ParaSimNative.ready()` → `true`, or `false, reason`: the native module is loaded in the `gui` state and the engine function is found. A positive answer is cached for the mission.
+- `ParaSimNative.version`: string, semantic versioning, `'0.3.2'`. Original group mode requires **0.3 or later**.
+- `ParaSimNative.ready()` → `true`, or `false, reason`: the native module is loaded in the `gui` state and what it relies on in the engine is as expected. A positive answer is cached until a native drop is refused: from then on `ready()` returns `false` for the rest of the mission.
+- On a server whose `autoexec.cfg` restricts the other Lua states, `ready()` returns `false` and names the entries to add: `"userhooks"` and `"scripting"` in `net.allow_unsafe_api`, `"mission"` and `"gui"` in `net.allow_dostring_in` (see the README of the archive, which also says what `"scripting"` opens).
+- The native module's own `paranative.ready()` (in the `gui` state) also answers `false` when the engine layout is not the known one, and, after an engine call raised an exception, until DCS restarts.
 - `ParaSimNative.dropGroup` returns `nil, message` **without dropping anything** when ParaSimNative is not ready or the call is invalid. The caller can then fall back before removing the group from its manifest.
 
 Recommended check (from the example):
@@ -56,7 +58,7 @@ end
 | `group.name` | original group name, chosen by the caller, **unique in the mission**. Its presence selects original group mode. |
 | `group.countryId` | country of the group (the identity; DCS derives the coalition from it). Default: the aircraft's country. |
 | `group.units` | **ordered** list, one entry per unit: `type` (real DCS type), `name` (final unit name), `skill` (optional, `'Average'` by default), `besidePrevious` (optional, section 6). Other fields are ignored and given back as `info.troop`. |
-| `opts` | `onGroupLanded(result)` (section 7), `onLanded(info)`, `onExit(index, unitName)`, `groupPrefix`, and any key of `ParaSimNative.GROUP_DEFAULTS` (for this call only). |
+| `opts` | `onGroupLanded(result)` (section 7), `onLanded(info)`, `onExit(index, unitName)`, `groupPrefix`, and any key of `ParaSimNative.GROUP_DEFAULTS` (for this call only), among them `keepOnFailure` (`true` by default, section 5). |
 
 The call is refused (`nil, message`, nothing dropped) when:
 - ParaSimNative is not ready (`ParaSimNative not ready: <reason>`);
@@ -80,7 +82,9 @@ The call is refused (`nil, message`, nothing dropped) when:
 - Its type is the real type if DCS can drop it, otherwise the canopy carrier (`GROUP_DEFAULTS.carrierType`, `Soldier M4`).
 - A paratrooper killed or removed during the descent is a **lost** original unit.
 - If the aircraft disappears, the remaining jumps are cancelled and those soldiers are **lost**.
-- A jump refused by the native module (or by `coalition.addGroup`) is counted **refused**, distinct from a loss.
+- **A jump the native module refuses** does not lose the soldier (`keepOnFailure`, on by default): he stays on the ground below his jump point, is counted **landed** and **grounded** (`info.grounded`), and is rebuilt with his group. It ends native drops for the mission: the jumps left in this drop put their soldiers on the ground the same way, without being tried, and `dropGroup` then returns `nil`.
+- With `keepOnFailure = false` a refused soldier is removed and counted **refused**, as in 0.3.1. A jump that `coalition.addGroup` refuses, or that raises a script error, is also counted **refused**, distinct from a loss.
+- A paratrooper whose landing is not seen within `ParaSimNative.TRACK_LIMIT` (1800 s) counts as landed where he is (`info.timedOut`).
 
 **After.** When every unit that had to jump has landed, been lost or been refused:
 1. a landed unit that no longer exists (killed on the ground meanwhile) is counted **lost**;
@@ -108,6 +112,7 @@ Two forms, with the **same fields**:
 | `units` | names of the units of the rebuilt group (`besidePrevious` units included) |
 | `points` | landing point of each rebuilt unit, by unit name (`Vec3`, `y` = ground height) |
 | `landed`, `lost`, `refused` | numbers of units landed, lost, refused (among the units that had to jump) |
+| `grounded` | how many of the landed ones never jumped: their drop was refused (original group mode, since 0.3.2) |
 | `aircraftUnitName` | the aircraft |
 | `dropId` | drop identifier (number, unique in the mission) |
 | `duration` | seconds from the first jump to the rebuild |
@@ -126,7 +131,7 @@ Event handlers of other scripts that assume every event has an `initiator` will 
 
 ### Other per-unit information
 
-`opts.onLanded(info)` is called for each paratrooper on the ground, before the rebuild: `index` (position in `group.units`), `unitType` (requested type), `droppedType` (type actually dropped), `troop` (original entry), `unitName`, `groupName` (temporary group), `point`, `time` (descent duration), `country`.
+`opts.onLanded(info)` is called for each paratrooper on the ground, before the rebuild: `index` (position in `group.units`), `unitType` (requested type), `droppedType` (type actually dropped), `troop` (original entry), `unitName`, `groupName` (temporary group), `point`, `time` (descent duration), `country`, and since 0.3.2 `grounded` (he never jumped) or `timedOut` (landing not seen), present only when true. `onExit` is called for a grounded soldier too.
 
 ## 8. Anonymous mode (0.2 behaviour)
 
@@ -137,8 +142,8 @@ Without `group.name`, `dropGroup(aircraftUnitName, { units = {...} | unitType = 
 - `ParaSimNative.isDroppable(unitType)` → boolean: can DCS drop this type itself (non-zero stock `visual.parachute`)? Cached.
 - `ParaSimNative.defaultType(countryId)` → `'Paratrooper RPG-16'` for a red country, `'Soldier M4'` otherwise.
 - `ParaSimNative.DESCENT_RATE` (4.3 m/s): the vertical speed under canopy set by DCS, the same for every paratrooper; useful to announce the descent time (`AGL / DESCENT_RATE`).
-- `ParaSimNative.drop(unitType, countryId, point, velocity, opts)` → `unitName` | `nil, message`: low-level drop of a single paratrooper at a given point and velocity. Prefer `dropGroup`.
-- `ParaSimNative.GROUP_DEFAULTS`, `F15_TYPES`, `TRACK_STEP`, `BESIDE_DISTANCE`, `REBUILD_DELAY`: changing them changes every later drop in the mission.
+- `ParaSimNative.drop(unitType, countryId, point, velocity, opts)` → `unitName` | `nil, message`: low-level drop of a single paratrooper at a given point and velocity. A refused soldier is removed unless `opts.keepOnFailure` is `true`. Prefer `dropGroup`.
+- `ParaSimNative.GROUP_DEFAULTS`, `F15_TYPES`, `TRACK_STEP`, `TRACK_LIMIT`, `BESIDE_DISTANCE`, `REBUILD_DELAY`: changing them changes every later drop in the mission.
 
 ## 10. Pitfalls
 
@@ -146,7 +151,7 @@ Without `group.name`, `dropGroup(aircraftUnitName, { units = {...} | unitType = 
 - During the descent the paratrooper is already a ground unit, with its final name: scripts that scan ground units (zones, counts) see it.
 - A unit of a type DCS cannot drop (`Soldier M249`, `Soldier RPG`, `2B11 mortar`…) has the carrier type (`Soldier M4`) during the descent, and its real type only after the rebuild.
 - `Infantry AK` variants and `Paratrooper AKS-74` descend under the Su-27 pilot model; `Soldier M4`, `JTAC`, `Paratrooper RPG-16` and the canopy carrier under the F-15 pilot model.
-- Landing is detected below 1.5 m above the ground with a vertical speed under 0.5 m/s, checked every 0.5 s; tracking gives up after 30 minutes.
+- Landing is detected below 1.5 m above the ground with a vertical speed under 0.5 m/s, checked every 0.5 s; after 30 minutes the paratrooper counts as landed where he is.
 - The DCS mission scripting API does not expose a unit's skill: keep it in the manifest.
 - `math.randomseed` does not exist in the DCS mission Lua.
 - `Airbase:getRunways()[i].course` is **minus** the true heading.
@@ -158,5 +163,11 @@ unit. Expected `dcs.log` lines after loading a mission:
 
 ```
 FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
-SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.1
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.2
+```
+
+and, for each group rebuilt:
+
+```
+SCRIPTING (Main): [ParaSimNative] group <name> rebuilt: 4 units (landed 4, of which grounded 0, lost 0, refused 0)
 ```

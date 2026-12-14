@@ -46,6 +46,31 @@ If `FG_mods_hook.lua` is already there, replace it.
 
 To uninstall, delete `Mods\tech\ParaSimNative`. Delete the hook too if you have no other FG mod.
 
+### Check that it works
+
+After loading a mission, `Logs\dcs.log` must contain:
+
+```
+FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.2
+```
+
+In a script, `ParaSimNative.ready()` returns `true`, or `false` and the reason. The README of the archive says what
+each reason means and what to do.
+
+### Restricted servers
+
+This concerns you only if `Config\autoexec.cfg` sets `net.allow_unsafe_api` or `net.allow_dostring_in`; without that
+file there is nothing to do. If it sets either of them, put these entries in both lists, besides yours:
+
+```lua
+net.allow_unsafe_api  = { "userhooks", "scripting" }
+net.allow_dostring_in = { "mission", "gui" }
+```
+
+`"scripting"` lets any mission script run code in the other Lua states of DCS: allow it only if you trust the missions
+your server runs. Without it ParaSimNative cannot work.
+
 ## Using it from a mission script
 
 ```lua
@@ -69,6 +94,17 @@ Check availability when you drop, not when the mission starts: the API is inject
 - The descent rate is set by DCS and is the same for every paratrooper.
 - `Unit:inAir()` returns `false` during the descent: use the signal.
 - The rebuilt units are new DCS objects with the same names: look them up by name after the signal.
-- The module finds the engine's functions by their exported names. A DCS update that changes them makes the
-  module fail cleanly: `ParaSimNative.ready()` returns `false` with the reason and nothing is dropped, until a
-  new release.
+- The module relies on functions inside DCS and checks them before use. If a DCS update changes one,
+  `ParaSimNative.ready()` returns `false` with the reason and nothing is dropped, until a new release.
+- 0.3.2 was tried on DCS 2.9.33.31054.
+
+## New in 0.3.2
+
+- A jump DCS refuses no longer loses the soldier: he stays on the ground with his group, and native drops stop for the
+  mission so that the calling script falls back to its own drop.
+- The engine functions called by position are checked before any call.
+- A group is no longer held for ever by a paratrooper never seen landing.
+- The `autoexec.cfg` entries a restricted server needs are named and documented.
+
+Thanks to The-Skull (BFR servers), who reviewed 0.3.1, measured the problems and proposed the fix
+([issue 21](https://github.com/FullGas1/DCS-mods/issues/21)).
