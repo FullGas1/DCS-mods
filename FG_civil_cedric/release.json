@@ -1,0 +1,12 @@
+{
+  "name": "FG_civil_cedric",
+  "description": "Civilian man, as a ground unit.",
+  "category": "Infantry",
+  "version": "0.4.0",
+  "download": "https://github.com/FullGas1/DCS-mods/releases/download/FG_civil_cedric-v0.4.0/FG_civil_cedric-0.4.0.zip",
+  "shared": {
+    "chanim": "ee6ea987c9e2",
+    "characters_driver": "4b5086686737",
+    "hook": "fad288857b0b"
+  }
+}
