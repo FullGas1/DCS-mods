@@ -35,7 +35,7 @@ Après le chargement d'une mission, `Saved Games\DCS...\Logs\dcs.log` doit conte
 
 ```
 FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
-SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.3
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.4
 ```
 
 **Désinstallation** : supprimez `Mods\tech\ParaSimNative`. Supprimez aussi `Scripts\Hooks\FG_mods_hook.lua` si vous n'avez aucun autre mod FG.
