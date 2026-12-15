@@ -53,3 +53,5 @@ To hide the red cross patches, run `brancardShowPatch = false` from a `DO SCRIPT
 - The mod contains a small DLL, `bin\chanim.dll`, which plays the animation through one function of the DCS
   engine. A DCS update can break it: the unit then still shows and moves, but slides and freezes mid-step.
 - Windows keeps a loaded DLL locked: quit DCS before updating the mod.
+
+The source of this mod's DLL is published in [source](source/), with its MIT licence ([LICENSE](source/LICENSE)) and the command that compiles it ([BUILD.md](source/BUILD.md)).
