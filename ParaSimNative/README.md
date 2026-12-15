@@ -52,7 +52,7 @@ After loading a mission, `Logs\dcs.log` must contain:
 
 ```
 FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
-SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.2
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.3
 ```
 
 In a script, `ParaSimNative.ready()` returns `true`, or `false` and the reason. The README of the archive says what
