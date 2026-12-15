@@ -31,7 +31,7 @@ ParaSimNative never removes or modifies units it did not create, and never touch
 
 - The mod is installed on the machine that runs the mission (server or single-player PC). Clients install nothing.
 - The API is injected by the common hook (`FG_mods_hook.lua`) at `onMissionLoadEnd`. A script loaded at mission start may run **before** the injection: **check availability at drop time**, never once at load time.
-- `ParaSimNative.version`: string, semantic versioning, `'0.3.3'`. Original group mode requires **0.3 or later**.
+- `ParaSimNative.version`: string, semantic versioning, `'0.3.4'`. Original group mode requires **0.3 or later**.
 - `ParaSimNative.ready()` → `true`, or `false, reason`: the native module is loaded in the `gui` state and what it relies on in the engine is as expected. A positive answer is cached until a native drop is refused: from then on `ready()` returns `false` for the rest of the mission.
 - On a server whose `autoexec.cfg` restricts the other Lua states, `ready()` returns `false` and names the entries to add: `"userhooks"` and `"scripting"` in `net.allow_unsafe_api`, `"mission"` and `"gui"` in `net.allow_dostring_in` (see the README of the archive, which also says what `"scripting"` opens).
 - The native module's own `paranative.ready()` (in the `gui` state) also answers `false` when the engine layout is not the known one, and, after an engine call raised an exception, until DCS restarts.
@@ -163,7 +163,7 @@ unit. Expected `dcs.log` lines after loading a mission:
 
 ```
 FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
-SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.3
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.4
 ```
 
 and, for each group rebuilt:
@@ -171,3 +171,45 @@ and, for each group rebuilt:
 ```
 SCRIPTING (Main): [ParaSimNative] group <name> rebuilt: 4 units (landed 4, of which grounded 0, lost 0, refused 0)
 ```
+
+## 12. Log lines
+
+Every line the script writes in `dcs.log` starts with `[ParaSimNative] `. Administrators watch these lines and switch the
+mod off on some of them, so they are a contract: a line listed here keeps its wording from one version to the next, and a
+line that has to be reworded is announced in the "What changed" of the mod's page. A test keeps this list and the script in
+step: it fails when a line is listed that the script no longer writes, and when the script writes a line that is not
+listed.
+
+In a line, `%s` stands for text, `%d` for a whole number and `%.0f` for a number without decimals. Where a line starts
+with `%s:`, it is the prefix of the drop (the one of `drop %d (%s)`).
+
+Loading and results:
+
+- `mission API loaded, version %s`
+- `drop %d (%s): %d paratroopers from %s%s`
+- `group %s rebuilt: %d units (landed %d, of which grounded %d, lost %d, refused %d)`
+
+The last `%s` of the drop line is ` as group NAME` in original group mode, and empty otherwise.
+
+Failures, the lines to watch:
+
+- `drop failed: %s`
+- `native drop disabled for this mission after a failure: %s`
+- `%s: jump %d refused: %s`
+- `%s: jump %d raised an error: %s`
+- `%s: cannot rebuild group %s: %s`
+
+`drop failed` is followed by `native drop disabled`: after the first failure, no native drop is attempted until the mission
+ends. A jump that is refused, or that raises an error, is counted as refused in the result; the others of the drop go on.
+
+Particular cases:
+
+- `%s: landing not seen after %d s (%.0f m above the ground), counted as landed here` (the first `%s` is the unit's name)
+- `%s: aircraft %s gone, remaining jumpers lost`
+
+Errors raised by the mission's own callbacks, caught and logged:
+
+- `onLanded: %s`
+- `onGroupLanded: %s`
+- `event handler error: %s`
+- `world.onEvent: %s`

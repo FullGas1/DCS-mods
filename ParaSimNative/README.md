@@ -52,7 +52,7 @@ After loading a mission, `Logs\dcs.log` must contain:
 
 ```
 FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
-SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.3
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.4
 ```
 
 In a script, `ParaSimNative.ready()` returns `true`, or `false` and the reason. The README of the archive says what
@@ -108,3 +108,5 @@ Check availability when you drop, not when the mission starts: the API is inject
 
 Thanks to The-Skull (BFR servers), who reviewed 0.3.1, measured the problems and proposed the fix
 ([issue 21](https://github.com/FullGas1/DCS-mods/issues/21)).
+
+The source of this mod's DLL is published in [source](source/), with its MIT licence ([LICENSE](source/LICENSE)) and the command that compiles it ([BUILD.md](source/BUILD.md)).
