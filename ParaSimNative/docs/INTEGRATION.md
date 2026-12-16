@@ -31,7 +31,7 @@ ParaSimNative never removes or modifies units it did not create, and never touch
 
 - The mod is installed on the machine that runs the mission (server or single-player PC). Clients install nothing.
 - The API is injected by the common hook (`FG_mods_hook.lua`) at `onMissionLoadEnd`. A script loaded at mission start may run **before** the injection: **check availability at drop time**, never once at load time.
-- `ParaSimNative.version`: string, semantic versioning, `'0.3.4'`. Original group mode requires **0.3 or later**.
+- `ParaSimNative.version`: string, semantic versioning, `'0.3.5'`. Original group mode requires **0.3 or later**.
 - `ParaSimNative.ready()` → `true`, or `false, reason`: the native module is loaded in the `gui` state and what it relies on in the engine is as expected. A positive answer is cached until a native drop is refused: from then on `ready()` returns `false` for the rest of the mission.
 - On a server whose `autoexec.cfg` restricts the other Lua states, `ready()` returns `false` and names the entries to add: `"userhooks"` and `"scripting"` in `net.allow_unsafe_api`, `"mission"` and `"gui"` in `net.allow_dostring_in` (see the README of the archive, which also says what `"scripting"` opens).
 - The native module's own `paranative.ready()` (in the `gui` state) also answers `false` when the engine layout is not the known one, and, after an engine call raised an exception, until DCS restarts.
@@ -163,7 +163,7 @@ unit. Expected `dcs.log` lines after loading a mission:
 
 ```
 FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
-SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.4
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.5
 ```
 
 and, for each group rebuilt:

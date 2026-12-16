@@ -2,7 +2,7 @@
 
 *English version: [README.md](https://github.com/FullGas1/DCS-mods/blob/main/ParaSimNative/README.md).*
 
-ParaSimNative largue **des groupes de vraies unités d'infanterie DCS en parachute depuis un appareil** (IA ou joueur), en utilisant uniquement le mécanisme de parachutage du moteur de DCS (la fonction exportée `woCar::initAirDropCar`) :
+ParaSimNative largue **des groupes de vraies unités d'infanterie DCS en parachute depuis un appareil** (IA ou joueur), en utilisant uniquement le mécanisme de parachutage du moteur de DCS :
 
 - la voile s'ouvre aussitôt ; la descente se fait à environ 4,3 m/s, avec dérive au vent ;
 - pendant la descente, DCS affiche son **modèle d'origine « pilote F-15 sous voile »** (voile blanche et orange) ;
@@ -35,7 +35,7 @@ Après le chargement d'une mission, `Saved Games\DCS...\Logs\dcs.log` doit conte
 
 ```
 FGMods (Main): ParaSimNative: loaded (1 native module(s), 1 script(s))
-SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.4
+SCRIPTING (Main): [ParaSimNative] mission API loaded, version 0.3.5
 ```
 
 **Désinstallation** : supprimez `Mods\tech\ParaSimNative`. Supprimez aussi `Scripts\Hooks\FG_mods_hook.lua` si vous n'avez aucun autre mod FG.
