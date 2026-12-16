@@ -42,8 +42,21 @@ To uninstall, delete `Mods\tech\FG_civil_eric`. Delete the hook too if you have 
 
 In the mission editor, add a ground group of the unit `Y_civil_eric` (category Infantry) and give it waypoints.
 
-On a machine without the hook (a server, for instance), add the scripts to the mission: trigger `ONCE`, condition
-`TIME MORE 1`, actions `DO SCRIPT FILE` `Scripts\FG_character.lua`, then `Scripts\FG_characters_driver.lua`.
+On a machine without the hook (a dedicated server, for instance), add the scripts to the mission so that the
+host shows the animations: trigger `ONCE`, condition `TIME MORE 1`, actions `DO SCRIPT FILE`
+`Scripts\FG_character.lua`, then `Scripts\FG_characters_driver.lua`. See "Multiplayer" for what the players
+see.
+
+## Multiplayer
+
+The animations are drawn by a script that runs on the machine that runs the mission. Only that machine shows
+them: in single player, everything; on a server, the host only.
+
+A player who joins a server sees the unit and its route, with the basic walk of DCS: no waiting, no gesture, no
+fall of the mod, and a character may stop with a foot in the air. Installing the mod or the hook on the player's
+machine does not change this.
+
+A version that animates the characters on every machine is in preparation.
 
 ## Source and licence
 
