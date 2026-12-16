@@ -47,7 +47,9 @@ To hide the red cross patches, run `brancardShowPatch = false` from a `DO SCRIPT
 
 ## Limits
 
-- **Multiplayer is untested.** The animation is written on the machine that runs the mission.
+- **Multiplayer: the driver runs on the host only.** It runs on the machine that runs the mission: in single
+  player, everything is animated. On a server, the players who join are not reached by the driver; what they see
+  has not been checked yet. The civilian characters, built the same way, show their players the basic walk only.
 - Made for walking speeds, up to about 6 km/h.
 - Tried off road, with a `Go To Waypoint` loop. Not tried: on road, several of these units in one group.
 - The mod contains a small DLL, `bin\chanim.dll`, which plays the animation through one function of the DCS
