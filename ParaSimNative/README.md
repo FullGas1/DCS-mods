@@ -108,5 +108,3 @@ Check availability when you drop, not when the mission starts: the API is inject
 
 Thanks to The-Skull (BFR servers), who reviewed 0.3.1, measured the problems and proposed the fix
 ([issue 21](https://github.com/FullGas1/DCS-mods/issues/21)).
-
-The source of this mod's DLL is published in [source](source/), with its MIT licence ([LICENSE](source/LICENSE)) and the command that compiles it ([BUILD.md](source/BUILD.md)).
