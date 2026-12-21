@@ -63,5 +63,3 @@ A version that animates the characters on every machine is in preparation.
 The body and its textures are the avatar `Male_Adult_17` of the [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox)
 library (MIT licence, carried in the archive as `LICENSE_Rocketbox.txt`), reduced and posed by FullGas. The mod
 itself is FullGas's.
-
-The source of this mod's DLL is published in [source](source/), with its MIT licence ([LICENSE](source/LICENSE)) and the command that compiles it ([BUILD.md](source/BUILD.md)).
