@@ -36,11 +36,28 @@ a { color: var(--link); }
   /* the banner is very wide: cropped to its middle, where its lettering is, so that it stays readable */
   h1 img { height: 6.9rem; object-fit: cover; object-position: center; }
 }
+nav { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin: 0 0 1rem; }
+nav a { padding: .4rem 1rem; text-decoration: none; border-bottom: 3px solid transparent; }
+section { scroll-margin-top: 100vh; }
+#tools { display: none; }
+#tools:target { display: block; }
+main:has(#tools:target) #mods { display: none; }
+nav a[href="#mods"], main:has(#tools:target) nav a[href="#tools"] { border-bottom-color: var(--link); font-weight: 600; }
+main:has(#tools:target) nav a[href="#mods"] { border-bottom-color: transparent; font-weight: normal; }
+/* a narrow screen: a tool's cells are not a mod's, its name and its description come first */
+@media (max-width: 40rem) {
+  #tools td:nth-child(1) { order: 1; flex: 1 0 100%; font-weight: 600; color: var(--fg); }
+  #tools td:nth-child(2) { order: 2; flex: 1 0 100%; font-weight: normal; }
+  #tools td:nth-child(3) { order: 3; flex: 0 1 auto; color: var(--muted); }
+  #tools td:nth-child(4) { order: 4; }
+}
 </style>
 </head>
 <body>
 <main>
 <h1><img src="banner.jpg" alt="DCS Mods — FullGas"></h1>
+<nav><a href="#mods">Mods</a><a href="#tools">Tools</a></nav>
+<section id="mods">
 <p>To install a mod: quit DCS, extract its ZIP into your DCS folder in Saved Games (<code>Saved Games\DCS...</code>), then start DCS.</p>
 <div class="scroll">
 <table>
@@ -67,6 +84,18 @@ a { color: var(--link); }
 </tbody>
 </table>
 </div>
+</section>
+<section id="tools">
+<p>A tool is not a mod: extract its ZIP where you like and run it, nothing goes into Saved Games.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>Tool</th><th>Description</th><th>Version</th><th>Download</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/FullGas1/DCS-mods/tree/main/MissionModReplacer">Mission Mod Replacer</a></td><td>Replaces the lost, outdated or broken mods of a DCS mission, on a copy of it.</td><td>1.0.0</td><td><a href="https://github.com/FullGas1/DCS-mods/releases/download/MissionModReplacer-v1.0.0/MissionModReplacer-1.0.0.zip">ZIP</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
 </main>
 </body>
 </html>
