@@ -1,0 +1,119 @@
+{
+  "name": "FG_civilian_Men",
+  "description": "Ten civilian men, as ground units.",
+  "category": "Infantry",
+  "version": "1.0.0",
+  "download": "https://github.com/FullGas1/DCS-mods/releases/download/FG_civilian_Men-v1.0.0/FG_civilian_Men-1.0.0.zip",
+  "mods": {
+    "FG_civil_bastien": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_benoit": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_cedric": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_eric": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_jerome": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_nathan": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_pierrot": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_romain": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_thomas": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    },
+    "FG_civil_xavier": {
+      "version": "0.5.1",
+      "shared": {
+        "chanim": "a2c4b9cb0e7e",
+        "characters_driver": "3b1083d81358",
+        "hook": "b480fb57a2a2"
+      },
+      "sources": {
+        "chanim.cpp": "a2c4b9cb0e7e"
+      }
+    }
+  }
+}
