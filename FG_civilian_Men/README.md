@@ -77,4 +77,3 @@ library (MIT licence, carried in the archive), reduced and posed by FullGas. The
 - It installs these folders in `Mods\tech`: `FG_civil_bastien`, `FG_civil_benoit`, `FG_civil_cedric`, `FG_civil_eric`, `FG_civil_jerome`, `FG_civil_nathan`, `FG_civil_pierrot`, `FG_civil_romain`, `FG_civil_thomas`, `FG_civil_xavier`.
 - If you use a mod manager and installed some of these mods on their own, disable them first.
 - Players who join a server need the pack too.
-- The old pack `ESCA-8ECV` replaces eric, jerome, nathan and pierrot. Disable it to get the new men.
