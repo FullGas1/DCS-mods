@@ -1,5 +1,7 @@
 # DCS Mods — FullGas
 
+## Mods
+
 To install a mod: quit DCS, extract its ZIP into your DCS folder in Saved Games (`Saved Games\DCS...`), then start DCS.
 
 | Category | Mod | Description | Version | Download |
@@ -22,3 +24,11 @@ To install a mod: quit DCS, extract its ZIP into your DCS folder in Saved Games 
 | Lights | [FG_AeroLamp_ON_OFF_WWII](./FG_AeroLamp_ON_OFF_WWII) | WWII wooden lamp post with a floodlight, lit or unlit, for ground placement, and the script that switches it. | 1.0.1 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/FG_AeroLamp_ON_OFF_WWII-v1.0.1/FG_AeroLamp_ON_OFF_WWII-1.0.1.zip) |
 | Lights | [FG_BartowBeacon_WWII](./FG_BartowBeacon_WWII) | WWII Bartow runway beacon with a glass dome, lit or unlit, for ground placement, and the script that switches it. | 1.0.1 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/FG_BartowBeacon_WWII-v1.0.1/FG_BartowBeacon_WWII-1.0.1.zip) |
 | Misc | [ParaSimNative](./ParaSimNative) | Real DCS infantry jump from an aircraft and descend under canopy, through the engine's own paradrop. | 0.3.5 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/ParaSimNative-v0.3.5/ParaSimNative-0.3.5.zip) |
+
+## Tools
+
+A tool is not a mod: extract its ZIP where you like and run it, nothing goes into Saved Games.
+
+| Tool | Description | Version | Download |
+|------|-------------|---------|----------|
+| [Mission Mod Replacer](./MissionModReplacer) | Replaces the lost, outdated or broken mods of a DCS mission, on a copy of it. | 1.0.0 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/MissionModReplacer-v1.0.0/MissionModReplacer-1.0.0.zip) |

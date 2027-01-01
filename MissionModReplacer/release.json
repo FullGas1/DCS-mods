@@ -1,0 +1,7 @@
+{
+  "kind": "tool",
+  "name": "Mission Mod Replacer",
+  "description": "Replaces the lost, outdated or broken mods of a DCS mission, on a copy of it.",
+  "version": "1.0.0",
+  "download": "https://github.com/FullGas1/DCS-mods/releases/download/MissionModReplacer-v1.0.0/MissionModReplacer-1.0.0.zip"
+}
