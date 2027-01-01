@@ -1,0 +1,14 @@
+{
+  "name": "FG_Medic_BrancardV2",
+  "description": "Two stretcher bearers carrying a wounded soldier, as an animated ground unit.",
+  "category": "Infantry",
+  "version": "2.0.0",
+  "download": "https://github.com/FullGas1/DCS-mods/releases/download/FG_Medic_BrancardV2-v2.0.0/FG_Medic_BrancardV2-2.0.0.zip",
+  "shared": {
+    "chanim": "a2c4b9cb0e7e",
+    "hook": "b480fb57a2a2"
+  },
+  "sources": {
+    "chanim.cpp": "a2c4b9cb0e7e"
+  }
+}
