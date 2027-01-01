@@ -22,4 +22,4 @@ A tool is not a mod: extract its ZIP where you like and run it, nothing goes int
 
 | Tool | Description | Version | Download |
 |------|-------------|---------|----------|
-| [Mission Mod Replacer](./MissionModReplacer) | Replaces the lost, outdated or broken mods of a DCS mission, on a copy of it. | 1.0.0 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/MissionModReplacer-v1.0.0/MissionModReplacer-1.0.0.zip) |
+| [Mission Mod Replacer](./MissionModReplacer) | Replaces the lost, outdated or broken mods of a DCS mission, on a copy of it. | 1.0.1 | [ZIP](https://github.com/FullGas1/DCS-mods/releases/download/MissionModReplacer-v1.0.1/MissionModReplacer-1.0.1.zip) |
