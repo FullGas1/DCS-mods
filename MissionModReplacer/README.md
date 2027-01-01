@@ -2,6 +2,8 @@
 
 # Mission Mod Replacer
 
+**[Download version 1.0.0 (ZIP)](https://github.com/FullGas1/DCS-mods/releases/download/MissionModReplacer-v1.0.0/MissionModReplacer-1.0.0.zip)**
+
 A Windows program for DCS World mission makers: it brings back to life a mission that relies on a mod which is
 outdated, lost or broken. It is not a mod: nothing goes into Saved Games.
 
